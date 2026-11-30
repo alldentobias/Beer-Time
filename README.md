@@ -6,7 +6,7 @@ A countdown to beer time: Friday 15:00 Norway time by default. A glass fills up 
 
 - ⏰ Live countdown to beer time (Norway time, whatever your own timezone is)
 - 🍺 A glass that fills from Monday 00:00 to beer time
-- 🎉 Party mode with confetti from beer time until Sunday 23:59
+- 🎉 Party mode with confetti from beer time. A Friday, Saturday or Sunday beer time parties until Sunday 23:59; a Monday to Thursday beer time parties until midnight that day, then the countdown restarts
 - ⚙️ Settings panel (cog, top right) to pick the day, time, theme and name
 - 🎨 Each theme has its own palette and object: a pint, a wine glass, a pizza, a record...
 - ♿ Respects reduced motion; screen readers get a calm once-a-minute update
@@ -42,6 +42,10 @@ The settings panel writes these for you, or set them by hand:
 - Thursday beers: `?day=thu&time=16:30`
 - Pizza Friday: `?name=Pizza&variation=pizza`
 - Custom Party: `?name=Custom Party&variation=party`
+
+## Share image
+
+`og-image.png` (1200x630) is a screenshot of `og.html`, which reuses `style.css`. The regenerate command is in the comment at the top of `og.html`.
 
 ## Preview locally
 

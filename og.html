@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Layout for og-image.png (1200x630). Not linked from the site. To regenerate:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+       --window-size=1200,630 --virtual-time-budget=5000 --screenshot=og-image.png http://localhost:8000/og.html
+     pngquant --force --output og-image.png og-image.png -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <title>Beer Time share image</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Shrikhand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root { --fill: 0.72; --longest-word: 4; }
+        .stage { max-width: 1040px; gap: 5rem; }
+        .glass { width: 250px; }
+        .liquid { animation: none; }
+        /* Freeze the bubbles mid-rise */
+        .bubble { animation: none; opacity: 1; }
+        .bubble:nth-child(odd) { bottom: 30%; }
+        .bubble:nth-child(3n) { bottom: 62%; }
+        .bubble:nth-child(3n+1) { bottom: 12%; }
+        .title { font-size: 8.5rem; }
+        .lede { font-size: 2rem; margin-top: 1.25rem; }
+        .url { margin-top: 2rem; font-size: 1.4rem; opacity: 0.6; }
+    </style>
+</head>
+<body>
+    <main class="stage">
+        <div class="glass" data-vessel="pint" aria-hidden="true">
+            <div class="head"></div>
+            <div class="glass-body">
+                <div class="liquid">
+                    <span class="bubble"></span><span class="bubble"></span><span class="bubble"></span>
+                    <span class="bubble"></span><span class="bubble"></span><span class="bubble"></span>
+                    <span class="bubble"></span><span class="bubble"></span>
+                </div>
+            </div>
+        </div>
+        <div class="copy">
+            <h1 class="title">Beer Time</h1>
+            <p class="lede">The glass fills up until Friday 15:00</p>
+            <p class="url">beer.allden.dev</p>
+        </div>
+    </main>
+</body>
+</html>

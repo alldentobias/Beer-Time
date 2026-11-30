@@ -79,6 +79,8 @@ const BEER_DAY = dayParam === -1 ? 5 : dayParam; // 0 = Sunday, like Date#getDay
 const timeMatch = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(urlParams.get('time') || '');
 const BEER_HOUR = timeMatch ? Number(timeMatch[1]) : 15;
 const BEER_MINUTE = timeMatch ? Number(timeMatch[2]) : 0;
+// Friday counts as weekend so the default Friday 15:00 keeps its Friday-to-Sunday party
+const WEEKEND_BEER_DAY = BEER_DAY === 0 || BEER_DAY >= 5;
 const beerTimeLabel = `${DAY_NAMES[BEER_DAY]} ${pad(BEER_HOUR)}:${pad(BEER_MINUTE)}`;
 
 // Get variation config (fallback to beer if not found)
@@ -88,7 +90,11 @@ const variation = variations[variationType.toLowerCase()] || variations.beer;
 document.title = `${customName} Time! ${variation.emoji}`;
 document.getElementById('title-text').textContent = `${customName} Time`;
 document.getElementById('party-title').textContent = `It's ${customName} Time!`;
+document.documentElement.style.setProperty('--longest-word',
+    Math.max(...`It's ${customName} Time!`.split(/\s+/).map(w => [...w].length)));
 document.getElementById('beer-time-label').textContent = beerTimeLabel;
+document.getElementById('party-lede').textContent =
+    WEEKEND_BEER_DAY ? 'Cheers, and enjoy your weekend.' : 'Cheers, and enjoy your evening.';
 
 // Settings panel: pre-fill from the URL, submit back as URL parameters
 const settingsForm = document.getElementById('settings-form');
@@ -203,13 +209,21 @@ function isPartyTime() {
     const hour = parseInt(getPart('hour')) % 24; // some engines say "24" at midnight
     const minute = parseInt(getPart('minute'));
     
-    // Week runs Monday (1) to Sunday (7); party from beer time until the week ends
+    // Week runs Monday (1) to Sunday (7)
     const today = weekIndexOf(DAY_KEYS.indexOf(day.toLowerCase()));
     const beerDay = weekIndexOf(BEER_DAY);
+    const pastBeerTime = hour > BEER_HOUR || (hour === BEER_HOUR && minute >= BEER_MINUTE);
+    
+    // Monday to Thursday: party on the beer day only, until midnight
+    if (!WEEKEND_BEER_DAY) {
+        return today === beerDay && pastBeerTime;
+    }
+    
+    // Friday to Sunday: party from beer time until the week ends
     if (today > beerDay) {
         return true;
     }
-    if (today === beerDay && (hour > BEER_HOUR || (hour === BEER_HOUR && minute >= BEER_MINUTE))) {
+    if (today === beerDay && pastBeerTime) {
         return true;
     }
     
