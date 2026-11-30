@@ -172,15 +172,17 @@ body.party { --fill: 1; }
 body.party .glass[data-vessel="pint"] .head { display: block; }
 
 /* ---------- Text ---------- */
-.copy { min-width: 0; }
+.copy { min-width: 0; container-type: inline-size; }
 
 .title {
     font-family: 'Shrikhand', Georgia, serif;
     font-weight: 400;
-    font-size: clamp(3rem, 9vw, 7.5rem);
+    /* ponytail: --longest-word is set by script.js; 0.75em per glyph is a Shrikhand estimate, tune if words still clip */
+    font-size: min(clamp(3rem, 9vw, 7.5rem), 100cqi / (var(--longest-word, 6) * 0.75));
     line-height: 1;
     text-shadow: 0.05em 0.06em 0 var(--liquid-deep);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word; /* only splits a word that cannot fit even at the reduced size */
+    text-wrap: balance;
 }
 
 .lede {

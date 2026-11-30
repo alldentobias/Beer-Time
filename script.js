@@ -88,6 +88,8 @@ const variation = variations[variationType.toLowerCase()] || variations.beer;
 document.title = `${customName} Time! ${variation.emoji}`;
 document.getElementById('title-text').textContent = `${customName} Time`;
 document.getElementById('party-title').textContent = `It's ${customName} Time!`;
+document.documentElement.style.setProperty('--longest-word',
+    Math.max(...`It's ${customName} Time!`.split(/\s+/).map(w => [...w].length)));
 document.getElementById('beer-time-label').textContent = beerTimeLabel;
 
 // Settings panel: pre-fill from the URL, submit back as URL parameters
